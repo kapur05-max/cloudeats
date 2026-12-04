@@ -9,9 +9,14 @@
 //   STRIPE_WEBHOOK_SECRET - signing secret for this endpoint (from Stripe, created after first deploy)
 //   SB_URL                - Supabase project URL (not prefixed SUPABASE_, that prefix is reserved)
 //   SB_SECRET_KEY          - Supabase secret API key (sb_secret_...)
+// Optional, for the workbook "your download" email (uses the Zoho mailbox):
+//   ZOHO_SMTP_HOST        - e.g. smtp.zoho.eu (or smtp.zoho.com), port 465
+//   ZOHO_SMTP_USER        - support@cloudzio.co.uk
+//   ZOHO_SMTP_PASS        - the Zoho application-specific password
 
 import Stripe from "npm:stripe@17.4.0";
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
+import nodemailer from "npm:nodemailer@6.9.16";
 
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, {
   apiVersion: "2024-06-20",
@@ -34,6 +39,65 @@ const ALL_ASSISTANTS = [
   "Tutor",
   "Companion",
 ];
+
+
+const esc = (t: string) =>
+  t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
+
+/**
+ * Emails a workbook buyer a permanent link to their download page.
+ * The page makes a fresh download link every time it is opened, so this link
+ * keeps working. Never throws: a failed email must not fail the webhook.
+ */
+async function sendWorkbookEmail(session: Stripe.Checkout.Session) {
+  try {
+    const host = Deno.env.get("ZOHO_SMTP_HOST");
+    const user = Deno.env.get("ZOHO_SMTP_USER");
+    const pass = Deno.env.get("ZOHO_SMTP_PASS");
+    const to = session.customer_details?.email ?? session.customer_email;
+    if (!host || !user || !pass || !to) {
+      console.warn("Workbook email skipped (missing SMTP secrets or email)");
+      return;
+    }
+    const items = await stripe.checkout.sessions.listLineItems(session.id);
+    const names = items.data.map((i) => i.description).filter(Boolean) as string[];
+    const link =
+      `https://www.cloudzio.co.uk/learn/thanks.html?session_id=${session.id}`;
+    const list = names.length ? names.join(", ") : "your workbook";
+
+    const text =
+      `Thank you for your order from CloudZio Children's Digital Learning!\n\n` +
+      `Your download: ${list}\n\n` +
+      `Download page: ${link}\n\n` +
+      `Keep this email. The link above works any time, so you can download again whenever you need to.\n\n` +
+      `Any problem? Just reply to this email or write to support@cloudzio.co.uk.\n\n` +
+      `CloudZio Ltd`;
+    const html =
+      `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#05081c;line-height:1.5">` +
+      `<h2 style="color:#0b3d91">Thank you for your order!</h2>` +
+      `<p>Your download: <b>${esc(list)}</b></p>` +
+      `<p><a href="${link}" style="display:inline-block;background:#0b3d91;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold">Download your workbook (PDF)</a></p>` +
+      `<p style="font-size:14px;color:#555">Keep this email. The link works any time, so you can download again whenever you need to.</p>` +
+      `<p style="font-size:14px;color:#555">Any problem? Reply to this email or write to support@cloudzio.co.uk.</p>` +
+      `<p style="font-size:14px;color:#555">CloudZio Ltd</p></div>`;
+
+    const transport = nodemailer.createTransport({
+      host,
+      port: 465,
+      secure: true,
+      auth: { user, pass },
+    });
+    await transport.sendMail({
+      from: `CloudZio <${user}>`,
+      to,
+      subject: "Your CloudZio workbook download",
+      text,
+      html,
+    });
+  } catch (e) {
+    console.error("Workbook email failed:", e);
+  }
+}
 
 /**
  * Works out which assistants a purchase grants access to, based on the
@@ -159,10 +223,11 @@ Deno.serve(async (req) => {
     if (event.type === "checkout.session.completed") {
       const session = event.data.object as Stripe.Checkout.Session;
 
-      // Children's Digital Learning workbook sale — Stripe already emails the
-      // receipt and the buyer gets their download on the thanks page, so
-      // nothing more to do here (and it must not run the AI-assistant logic).
+      // Children's Digital Learning workbook sale — Stripe emails the receipt,
+      // the buyer gets their download on the thanks page, and we also email
+      // them a permanent link to that page. Must not run the AI-assistant logic.
       if (session.metadata?.source === "workbook") {
+        await sendWorkbookEmail(session);
         return new Response("ok (workbook sale)", { status: 200 });
       }
 
