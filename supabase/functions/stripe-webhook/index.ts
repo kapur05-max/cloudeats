@@ -70,7 +70,7 @@ async function sendWorkbookEmail(session: Stripe.Checkout.Session) {
       `Your download: ${list}\n\n` +
       `Download page: ${link}\n\n` +
       `Keep this email. The link above works any time, so you can download again whenever you need to.\n\n` +
-      `Any problem? Just reply to this email or write to support@cloudzio.co.uk.\n\n` +
+      `Any problem? Email support@cloudzio.co.uk or go to cloudzio.co.uk and click "Chat to us".\n\n` +
       `CloudZio Ltd`;
     const html =
       `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#05081c;line-height:1.5">` +
@@ -78,7 +78,7 @@ async function sendWorkbookEmail(session: Stripe.Checkout.Session) {
       `<p>Your download: <b>${esc(list)}</b></p>` +
       `<p><a href="${link}" style="display:inline-block;background:#0b3d91;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold">Download your workbook (PDF)</a></p>` +
       `<p style="font-size:14px;color:#555">Keep this email. The link works any time, so you can download again whenever you need to.</p>` +
-      `<p style="font-size:14px;color:#555">Any problem? Reply to this email or write to support@cloudzio.co.uk.</p>` +
+      `<p style="font-size:14px;color:#555">Any problem? Email support@cloudzio.co.uk or go to cloudzio.co.uk and click &ldquo;Chat to us&rdquo;.</p>` +
       `<p style="font-size:14px;color:#555">CloudZio Ltd</p></div>`;
 
     const transport = nodemailer.createTransport({
