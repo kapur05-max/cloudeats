@@ -16,6 +16,8 @@ import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 const SITE = "https://www.cloudzio.co.uk";
 const CATALOG: Record<string, { name: string; pence: number; files: string[]; success?: string }> = {
   "course-basic": { name: "CloudZio AI Learning: Basic Level (online course with exam and certificate)", pence: 1200, files: [], success: "/ai-learning/course/" },
+  "course-intermediate": { name: "CloudZio AI Learning: Intermediate Level (online course with exam and certificate)", pence: 1600, files: [], success: "/ai-learning/course/" },
+  "course-advanced": { name: "CloudZio AI Learning: Advanced Level (online course with exam and certificate)", pence: 2000, files: [], success: "/ai-learning/course/" },
   "prompt-pack": { name: "CloudZio AI Prompt Pack: Work Edition", pence: 500, files: ["CloudZio-AI-Prompt-Pack-Work-Edition.pdf"] },
   "invoice-template": { name: "CloudZio Invoice Template", pence: 200, files: ["CloudZio-Invoice-Template.xlsx"] },
   "planners": { name: "CloudZio Weekly and Monthly Planners", pence: 300, files: ["CloudZio-Weekly-and-Monthly-Planners.pdf"] },

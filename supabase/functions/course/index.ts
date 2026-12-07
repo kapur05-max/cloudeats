@@ -10,6 +10,8 @@ import { PDFDocument, StandardFonts, rgb } from "npm:pdf-lib@1.17.1";
 
 const COURSES: Record<string, { title: string; level: string; lessons: string; questions: string }> = {
   "course-basic": { title: "CloudZio AI Learning", level: "Basic Level", lessons: "basic-lessons.json", questions: "basic-questions.json" },
+  "course-intermediate": { title: "CloudZio AI Learning", level: "Intermediate Level", lessons: "intermediate-lessons.json", questions: "intermediate-questions.json" },
+  "course-advanced": { title: "CloudZio AI Learning", level: "Advanced Level", lessons: "advanced-lessons.json", questions: "advanced-questions.json" },
 };
 const PASS = 0.6, PER_EXAM = 20, MAX_ATTEMPTS = 5, WAIT_MS = 24 * 3600 * 1000, SITE = "https://www.cloudzio.co.uk";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type, apikey, authorization", "Content-Type": "application/json" };
