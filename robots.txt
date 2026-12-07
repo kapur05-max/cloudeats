@@ -6,3 +6,4 @@ Disallow: /ai/signup.html
 
 Sitemap: https://www.cloudzio.co.uk/sitemap.xml
 Disallow: /thanks/
+Disallow: /ai-learning/course/
