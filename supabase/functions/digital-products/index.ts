@@ -14,7 +14,8 @@ import Stripe from "npm:stripe@17.4.0";
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 const SITE = "https://www.cloudzio.co.uk";
-const CATALOG: Record<string, { name: string; pence: number; files: string[] }> = {
+const CATALOG: Record<string, { name: string; pence: number; files: string[]; success?: string }> = {
+  "course-basic": { name: "CloudZio AI Learning: Basic Level (online course with exam and certificate)", pence: 1200, files: [], success: "/ai-learning/course/" },
   "prompt-pack": { name: "CloudZio AI Prompt Pack: Work Edition", pence: 500, files: ["CloudZio-AI-Prompt-Pack-Work-Edition.pdf"] },
   "invoice-template": { name: "CloudZio Invoice Template", pence: 200, files: ["CloudZio-Invoice-Template.xlsx"] },
   "planners": { name: "CloudZio Weekly and Monthly Planners", pence: 300, files: ["CloudZio-Weekly-and-Monthly-Planners.pdf"] },
@@ -39,7 +40,7 @@ Deno.serve(async (req) => {
         mode: "payment",
         line_items: [{ quantity: 1, price_data: { currency: "gbp", unit_amount: p.pence, product_data: { name: p.name } } }],
         metadata: { product: body.product },
-        success_url: `${SITE}/thanks/?s={CHECKOUT_SESSION_ID}`,
+        success_url: `${SITE}${p.success ?? "/thanks/"}?s={CHECKOUT_SESSION_ID}`,
         cancel_url: `${SITE}/`,
         billing_address_collection: "auto",
         consent_collection: { terms_of_service: "required" },
