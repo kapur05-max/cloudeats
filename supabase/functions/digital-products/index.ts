@@ -23,6 +23,14 @@ const CATALOG: Record<string, { name: string; pence: number; files: string[]; su
   "planners": { name: "CloudZio Weekly and Monthly Planners", pence: 300, files: ["CloudZio-Weekly-and-Monthly-Planners.pdf"] },
   "expense-tracker": { name: "CloudZio Income and Expense Tracker", pence: 400, files: ["CloudZio-Income-Expense-Tracker.xlsx"] },
   "order-log": { name: "CloudZio Customer and Order Log", pence: 400, files: ["CloudZio-Customer-Order-Log.xlsx"] },
+  "budget-planner": { name: "CloudZio Monthly Budget Planner", pence: 300, files: ["CloudZio-Monthly-Budget-Planner.xlsx"] },
+  "quote-maker": { name: "CloudZio Quote Maker", pence: 300, files: ["CloudZio-Quote-Maker.xlsx"] },
+  "stock-list": { name: "CloudZio Stock List", pence: 400, files: ["CloudZio-Stock-List.xlsx"] },
+  "mileage-log": { name: "CloudZio Business Mileage Log", pence: 300, files: ["CloudZio-Mileage-Log.xlsx"] },
+  "spreadsheet-bundle": { name: "CloudZio Spreadsheet Tools Bundle (all 4)", pence: 1000, files: [
+    "CloudZio-Monthly-Budget-Planner.xlsx", "CloudZio-Quote-Maker.xlsx", "CloudZio-Stock-List.xlsx", "CloudZio-Mileage-Log.xlsx"] },
+  "job-seeker-pack": { name: "CloudZio Job Seeker Pack", pence: 600, files: [
+    "CloudZio-CV-Template.docx", "CloudZio-Cover-Letter-Template.docx", "CloudZio-Job-Application-Tracker.xlsx", "CloudZio-Job-Seeker-Interview-Guide.pdf"] },
   "template-bundle": { name: "CloudZio Business Templates Bundle (all 5)", pence: 800, files: [
     "CloudZio-Invoice-Template.xlsx", "CloudZio-Weekly-and-Monthly-Planners.pdf",
     "CloudZio-Income-Expense-Tracker.xlsx", "CloudZio-Customer-Order-Log.xlsx"] },
