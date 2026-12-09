@@ -99,6 +99,56 @@ async function sendWorkbookEmail(session: Stripe.Checkout.Session) {
   }
 }
 
+
+/**
+ * Emails a buyer of a CloudZio digital product (templates, spreadsheets, Prompt Pack,
+ * Job Seeker Pack, AI Learning courses) a permanent link to their download / course page.
+ * The page makes fresh download links every time it is opened, so the email link keeps working.
+ * Never throws: a failed email must not fail the webhook.
+ */
+async function sendDigitalEmail(session: Stripe.Checkout.Session) {
+  try {
+    const host = Deno.env.get("ZOHO_SMTP_HOST");
+    const user = Deno.env.get("ZOHO_SMTP_USER");
+    const pass = Deno.env.get("ZOHO_SMTP_PASS");
+    const to = session.customer_details?.email ?? session.customer_email;
+    if (!host || !user || !pass || !to) {
+      console.warn("Digital product email skipped (missing SMTP secrets or email)");
+      return;
+    }
+    const items = await stripe.checkout.sessions.listLineItems(session.id);
+    const names = items.data.map((i) => i.description).filter(Boolean) as string[];
+    const list = names.length ? names.join(", ") : "your purchase";
+    const isCourse = (session.metadata?.product ?? "").startsWith("course-");
+    const link = isCourse
+      ? `https://www.cloudzio.co.uk/ai-learning/course/?s=${session.id}`
+      : `https://www.cloudzio.co.uk/thanks/?s=${session.id}`;
+    const button = isCourse ? "Open your course" : "Download your files";
+    const subject = isCourse ? "Your CloudZio course" : "Your CloudZio download";
+
+    const text =
+      `Thank you for your order from CloudZio!\n\n` +
+      `You bought: ${list}\n\n` +
+      `${button}: ${link}\n\n` +
+      `Keep this email. The link above works any time, so you can come back whenever you need to.\n\n` +
+      `Any problem? Email support@cloudzio.co.uk or go to cloudzio.co.uk and click "Chat to us".\n\n` +
+      `CloudZio Ltd`;
+    const html =
+      `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#05081c;line-height:1.5">` +
+      `<h2 style="color:#0b3d91">Thank you for your order!</h2>` +
+      `<p>You bought: <b>${esc(list)}</b></p>` +
+      `<p><a href="${link}" style="display:inline-block;background:#0b3d91;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold">${button}</a></p>` +
+      `<p style="font-size:14px;color:#555">Keep this email. The link works any time, so you can come back whenever you need to.</p>` +
+      `<p style="font-size:14px;color:#555">Any problem? Email support@cloudzio.co.uk or go to cloudzio.co.uk and click &ldquo;Chat to us&rdquo;.</p>` +
+      `<p style="font-size:14px;color:#555">CloudZio Ltd</p></div>`;
+
+    const transport = nodemailer.createTransport({ host, port: 465, secure: true, auth: { user, pass } });
+    await transport.sendMail({ from: `CloudZio <${user}>`, to, subject, text, html });
+  } catch (e) {
+    console.error("Digital product email failed:", e);
+  }
+}
+
 /**
  * Works out which assistants a purchase grants access to, based on the
  * Stripe product name and (for pick-and-mix bundles) the free-text
@@ -229,6 +279,13 @@ Deno.serve(async (req) => {
       if (session.metadata?.source === "workbook") {
         await sendWorkbookEmail(session);
         return new Response("ok (workbook sale)", { status: 200 });
+      }
+
+      // CloudZio digital product (templates, spreadsheets, Prompt Pack, Job Seeker Pack, courses):
+      // email the buyer a permanent link to their download / course page.
+      if (session.metadata?.product && !session.metadata?.source) {
+        await sendDigitalEmail(session);
+        return new Response("ok (digital product sale)", { status: 200 });
       }
 
       // Mum's Healthy Bites shop order — record it and stop here.
