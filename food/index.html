@@ -92,13 +92,16 @@ color:white;
 }
 
 .hero h1{
-font-size:32px;
+font-size:44px;
+font-weight:800;
 max-width:900px;
 margin:auto;
 }
 
 .hero p{
-font-size:18px;
+font-size:28px;
+font-weight:700;
+color:#ffd54f;
 margin-top:15px;
 }
 
@@ -250,32 +253,25 @@ line-height:1.6;
 
 <nav>
 <a href="#">Home</a>
-<a href="#" onclick="showMessage()" class="order-btn">🍽️ START YOUR ORDER NOW</a>
+<a href="#" onclick="showMessage()" class="order-btn">🍽️ ORDERING OPENS SOON</a>
 <a href="#kitchens">Browse Kitchens</a>
 <a href="https://docs.google.com/forms/d/e/1FAIpQLScy3GxPgDPbE_z9D7vPKCHavJg4XgNwCxn3x-2xAfSWrsd-Zw/viewform?usp=header" target="_blank">List Your Kitchen</a>
 <a href="https://docs.google.com/forms/d/e/1FAIpQLScxayuoeaHoWvUJagnJwU_Sxc2GKYeCMrUFVifjY4tafjWWxQ/viewform" target="_blank">Drive with Cloudzio</a>
 <a href="#about">About Cloudzio</a>
-<a href="#flowers">Order Flowers</a>
-<a href="https://docs.google.com/forms/d/e/1FAIpQLSfx5UZWz0f4teYjTN-SZNCanxMCWIxAoaRPu2aB-HoWPE8eLg/viewform" target="_blank">Sell Flowers</a>
 <a href="#contact">Contact</a>
 </nav>
 </header>
 
 <div class="hero">
 <h1>
-Hungry? Start Your Order Now!
+Ordering opens soon
 </h1>
 
-<p>Your next favourite meal is just a few clicks away.</p>
+<p>Kitchens are joining CloudZio now. Own a kitchen? Join with 3 months free (then 15% commission, lower than major delivery platforms).</p>
 
 <div class="search-box">
-<input type="text" placeholder="📍 Enter your postcode (e.g. SE20 7HW)">
-<button onclick="showMessage()">🍽️ START YOUR ORDER NOW</button>
+<button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLScy3GxPgDPbE_z9D7vPKCHavJg4XgNwCxn3x-2xAfSWrsd-Zw/viewform?usp=header','_blank')">👨‍🍳 LIST YOUR KITCHEN</button>
 </div>
-
-<p class="highlight-green">
-Ordering will be available as kitchens go live on the platform.
-</p>
 </div>
 
 <div class="section" id="about">
@@ -300,7 +296,7 @@ Ordering will be available as kitchens go live on the platform.
 <div class="get-started">
 <h2>Get started with Cloudzio</h2>
 <div class="get-cards">
-<div class="get-card" onclick="showMessage()"> 🍽️ START YOUR ORDER NOW</div>
+<div class="get-card" onclick="showMessage()"> 🍽️ ORDERING OPENS SOON</div>
 <div class="get-card" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLScy3GxPgDPbE_z9D7vPKCHavJg4XgNwCxn3x-2xAfSWrsd-Zw/viewform?usp=header','_blank')"> 👨‍🍳 List Your Kitchen</div>
 <div class="get-card" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLScxayuoeaHoWvUJagnJwU_Sxc2GKYeCMrUFVifjY4tafjWWxQ/viewform','_blank')" style="max-width:280px;">
 🛵 Drive with Cloudzio
@@ -339,21 +335,11 @@ Connect with businesses looking for kitchen space</p>
 <p><strong>Commercial Kitchen:</strong> Professional shared kitchen space.</p>
 </div>
 
-<div class="section">
-<h2>Select City</h2>
-<select id="cityFilter">
-<option>All Cities</option>
-<option>London</option>
-<option>Birmingham</option>
-<option>Manchester</option>
-</select>
-<p>More cities coming soon: Bristol, Liverpool, Glasgow</p>
-</div>
 
 <div class="section" id="kitchens">
 <h2>Browse Kitchens</h2>
-<p><strong>Menu coming soon — kitchens are currently onboarding.</strong></p>
-<h3>7 Kitchens Available</h3>
+<p><strong>Menu coming soon. Kitchens are joining now.</strong></p>
+<h3>5 Kitchens Available</h3>
 
 <div class="card" data-city="London"><img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg"><p>Urban Bowl Kitchen<br>Healthy • London</p><span class="badge">Cloud Kitchen</span></div>
 
@@ -371,43 +357,14 @@ Connect with businesses looking for kitchen space</p>
 </div>
 </a>
 
-<a href="FermentedHouse_Menu.html" style="text-decoration:none;color:inherit;">
-<div class="card" data-city="London">
-<img src="https://i.postimg.cc/xjNX8N2g/dish-podi-idli.jpg">
-<p>The Ferment House<br>South Indian • Harrow</p>
-</div>
-</a>
-
-<a href="RajFusion_Menu.html" style="text-decoration:none;color:inherit;">
-<div class="card" data-city="London">
-<div style="height:160px;background:#EDE7D8;color:#9a8f6f;display:flex;align-items:center;justify-content:center;font-size:13px;">Photo coming soon</div>
-<p>Raj Fusion<br>Traditional Flavours, Modern Fusion • Harrow</p>
-</div>
+<a href="https://docs.google.com/forms/d/e/1FAIpQLScy3GxPgDPbE_z9D7vPKCHavJg4XgNwCxn3x-2xAfSWrsd-Zw/viewform?usp=header" target="_blank" style="text-decoration:none;color:inherit;">
+<div class="card"><img src="kitchen-join.png" alt="Your kitchen could be here"><p>3 months free, then 15% commission. Lower than other major platforms.</p><span class="badge">List Your Kitchen</span></div>
 </a>
 
 
-</div>
-
-<div class="section">
-<h2>Featured Kitchen Partner</h2>
-
-<h3>The Ferment House</h3>
-
-<p>Fermented South Indian dosas, idlis and more, now available on Cloudzio.</p>
-
-<div class="pin-badge">
-📍 Serving Harrow HA1 &amp; Surrounding Areas
-</div>
-
-<div class="featured-photos">
-<img src="https://i.postimg.cc/BvZ8nhqr/dish-masala-dosa.jpg" alt="Masala Dosa">
-<img src="https://i.postimg.cc/wxnsQcVL/dish-chilli-onion-tomato-uttapam.jpg" alt="Chilli Onion Tomato Uttapam">
-<img src="https://i.postimg.cc/FH4d2rwc/dish-idli.jpg" alt="Idli">
-</div>
-
-<a href="FermentedHouse_Menu.html" class="order-link">View Menu & Order</a>
 
 </div>
+
 
 <div class="section">
 
@@ -431,20 +388,6 @@ Connect with businesses looking for kitchen space</p>
 
 </div>
 
-<div class="section" id="flowers">
-<h2>Flowers</h2>
-<p><strong>Cloudzio also does flower deliveries.</strong></p>
-<p style="font-size:18px; font-weight:600;">Making your moments special.</p>
-<p>Florists are onboarding — flower delivery will be available soon.</p>
-
-<button onclick="showFlowerMessage()" style="background:#ff4081; border-radius:25px; padding:12px 22px;"> Order Flowers</button>
-
-<br><br>
-
-<a href="https://docs.google.com/forms/d/e/1FAIpQLSfx5UZWz0f4teYjTN-SZNCanxMCWIxAoaRPu2aB-HoWPE8eLg/viewform" target="_blank">
-<button style="border-radius:25px; padding:12px 22px;"> Register as a Florist</button>
-</a>
-</div>
 
 <div class="section">
 <h2>Our Coverage Area</h2>
@@ -496,21 +439,8 @@ Cloudzio is committed to protecting your personal data in accordance with UK dat
 </footer>
 
 <script>
-function showMessage(){alert("Kitchens are onboarding and the platform will be live soon.");}
-function showFlowerMessage(){alert("Florists are getting onboarded.");}
+function showMessage(){alert("Kitchens are joining now. Ordering opens soon.");}
 
-document.getElementById("cityFilter").addEventListener("change", function(){
-let selected = this.value;
-let cards = document.querySelectorAll(".card");
-
-cards.forEach(card=>{
-if(selected==="All Cities" || card.dataset.city===selected){
-card.style.display="inline-block";
-}else{
-card.style.display="none";
-}
-});
-});
 </script>
 
 </body>
