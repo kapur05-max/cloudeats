@@ -126,6 +126,9 @@
   .site-header-navy { background: #0b3d91; padding: 1.4rem 1.5rem; text-align: center; }
   .site-header-navy .wordmark-box { display: inline-block; background: #fff; border-radius: 20px; padding: 0.9rem 2rem; box-shadow: 0 8px 20px rgba(0,0,0,0.15); margin: 0; }
   .site-header-navy .wordmark { font-weight: 800; font-size: 2.8rem; }
+  .site-header-navy .header-round-logo{display:inline-block;line-height:0;}
+  .site-header-navy .header-round-logo img{width:240px;height:240px;display:block;}
+  @media (max-width:600px){.site-header-navy .header-round-logo img{width:190px;height:190px;}.site-header-navy{padding-top:3.2rem;}}
   .site-footer-navy { background: #0b3d91; color: #fff; text-align: center; font-size: 0.82rem; line-height: 1.6; padding: 1.8rem 1.5rem 2.2rem; }
   .site-footer-navy a { color: #fff; }
   .site-footer-navy p { margin: 0 0 0.8rem; }
@@ -148,7 +151,7 @@
 
 <header class="site-header-navy">
   <a href="/ai/login.html" class="account-link">My Account</a>
-  <div class="wordmark-box"><span class="wordmark"><span class="cz-cloud">Cloud</span><span class="cz-zio">Zio</span></span></div>
+  <a href="/" class="header-round-logo"><img src="assets/cloudzio-round-logo.png" alt="CloudZio - One platform, 11 ways to help" width="300" height="300"></a>
 </header>
 
 <!-- HOME -->
